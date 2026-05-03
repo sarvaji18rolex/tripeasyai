@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}WanderAI — Smart Trip Planner{% endblock %}</title>
+  <meta name="description" content="{% block description %}AI-powered trip planner with real-time data, smart itineraries, and personalized recommendations.{% endblock %}">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/planner.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bookings-maps-places.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <span class="brand-icon">✈</span>
+      <span class="brand-name">WanderAI</span>
+    </a>
+    <div class="nav-links">
+      <a href="/explore" class="nav-link">Explore</a>
+      <a href="/plan" class="nav-link">Plan Trip</a>
+      <a href="/about" class="nav-link">About</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openCurrencyModal()">
+        <i class="fa fa-coins"></i> Currency
+      </button>
+      <a href="/plan" class="btn-primary">
+        <i class="fa fa-wand-magic-sparkles"></i> Plan with AI
+      </a>
+    </div>
+    <button class="nav-burger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="/explore">Explore</a>
+  <a href="/plan">Plan Trip</a>
+  <a href="/about">About</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-icon">✈</span>
+      <span class="brand-name">WanderAI</span>
+      <p>AI-powered travel planning with real-time data</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Plan</h4>
+        <a href="/plan">Trip Planner</a>
+        <a href="/explore">Explore</a>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <a href="/about">About</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 WanderAI · Powered by Gemini AI · Free APIs</p>
+  </div>
+</footer>
+
+<!-- CURRENCY MODAL -->
+<div class="modal" id="currencyModal">
+  <div class="modal-overlay" onclick="closeCurrencyModal()"></div>
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Currency Converter</h3>
+      <button onclick="closeCurrencyModal()" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="currency-form">
+        <div class="currency-row">
+          <input type="number" id="currAmount" value="100" min="0" class="input">
+          <select id="currFrom" class="input">
+            <option value="USD">USD - US Dollar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="GBP">GBP - British Pound</option>
+            <option value="JPY">JPY - Japanese Yen</option>
+            <option value="INR">INR - Indian Rupee</option>
+            <option value="AUD">AUD - Australian Dollar</option>
+            <option value="CAD">CAD - Canadian Dollar</option>
+            <option value="AED">AED - UAE Dirham</option>
+            <option value="THB">THB - Thai Baht</option>
+            <option value="SGD">SGD - Singapore Dollar</option>
+          </select>
+        </div>
+        <div class="currency-arrow">⇅</div>
+        <div class="currency-row">
+          <input type="text" id="currResult" placeholder="Result" readonly class="input">
+          <select id="currTo" class="input">
+            <option value="EUR">EUR - Euro</option>
+            <option value="USD">USD - US Dollar</option>
+            <option value="GBP">GBP - British Pound</option>
+            <option value="JPY">JPY - Japanese Yen</option>
+            <option value="INR">INR - Indian Rupee</option>
+            <option value="AUD">AUD - Australian Dollar</option>
+            <option value="CAD">CAD - Canadian Dollar</option>
+            <option value="AED">AED - UAE Dirham</option>
+            <option value="THB">THB - Thai Baht</option>
+            <option value="SGD">SGD - Singapore Dollar</option>
+          </select>
+        </div>
+        <button onclick="convertCurrency()" class="btn-primary w-full">Convert</button>
+        <p id="currRate" class="currency-rate-info"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header" onclick="toggleChat()">
+    <div class="chat-avatar">🤖</div>
+    <div>
+      <strong>AI Travel Assistant</strong>
+      <span class="chat-status">Online</span>
+    </div>
+    <button class="chat-toggle-btn" id="chatToggleBtn">💬</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg ai">
+        <p>Hi! 👋 I'm your AI travel assistant. Ask me anything about destinations, itineraries, travel tips, visa info, or budgets!</p>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask about any destination..." onkeypress="handleChatKey(event)">
+      <button onclick="sendChatMessage()" class="chat-send">
+        <i class="fa fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bookings-maps-places.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

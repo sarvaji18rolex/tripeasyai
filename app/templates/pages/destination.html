@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ destination }} Travel Guide — WanderAI{% endblock %}
+
+{% block content %}
+<div class="dest-page" id="destPage" data-destination="{{ destination }}">
+
+  <!-- HERO with photo gallery -->
+  <div class="dest-hero" id="destHero">
+    <div class="dest-hero-gallery" id="destGallery"></div>
+    <div class="dest-hero-info">
+      <div class="dest-breadcrumb">
+        <a href="/">Home</a> / <a href="/explore">Explore</a> / <span>{{ destination }}</span>
+      </div>
+      <h1 id="destTitle">{{ destination }}</h1>
+      <div class="dest-meta" id="destMeta">
+        <div class="spinner"></div>
+      </div>
+      <div class="dest-cta">
+        <a href="/plan?destination={{ destination }}" class="btn-primary btn-lg">
+          <i class="fa fa-wand-magic-sparkles"></i> Plan Trip to {{ destination }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEATHER WIDGET -->
+  <div class="dest-weather-bar" id="destWeatherBar">
+    <div class="spinner-sm"></div>
+    <span>Loading weather...</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="dest-tabs-container">
+    <div class="dest-tabs">
+      <button class="dtab active" onclick="showDestTab('overview')">Overview</button>
+      <button class="dtab" onclick="showDestTab('attractions')">Attractions</button>
+      <button class="dtab" onclick="showDestTab('map')">Map</button>
+      <button class="dtab" onclick="showDestTab('hotels')">Stay</button>
+      <button class="dtab" onclick="showDestTab('food')">Food</button>
+      <button class="dtab" onclick="showDestTab('tips')">Tips</button>
+    </div>
+
+    <div id="dtab-overview" class="dtab-content active">
+      <div id="overviewContent">
+        <div class="loading-state"><div class="spinner"></div><p>Loading insights...</p></div>
+      </div>
+    </div>
+
+    <div id="dtab-attractions" class="dtab-content">
+      <div id="attractionsContent">
+        <div class="loading-state"><div class="spinner"></div><p>Loading attractions...</p></div>
+      </div>
+    </div>
+
+    <div id="dtab-map" class="dtab-content">
+      <div id="destMapContainer" style="height:550px; border-radius:12px;"></div>
+    </div>
+
+    <div id="dtab-hotels" class="dtab-content">
+      <div id="hotelsContent">
+        <div class="loading-state"><div class="spinner"></div><p>Loading accommodations...</p></div>
+      </div>
+    </div>
+
+    <div id="dtab-food" class="dtab-content">
+      <div id="foodContent">
+        <div class="loading-state"><div class="spinner"></div><p>Loading restaurants...</p></div>
+      </div>
+    </div>
+
+    <div id="dtab-tips" class="dtab-content">
+      <div id="tipsContent">
+        <div class="loading-state"><div class="spinner"></div><p>Loading travel tips...</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/destination.js') }}"></script>
+{% endblock %}

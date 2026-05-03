@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}About WanderAI{% endblock %}
+{% block content %}
+<div class="about-page">
+  <div class="about-hero">
+    <h1>About WanderAI</h1>
+    <p>A fully open-source, AI-powered trip planner built with Python Flask and free APIs</p>
+  </div>
+  <div class="container about-content">
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>🤖 AI Engine</h3>
+        <p><strong>Google Gemini 1.5 Flash</strong> — Free tier available at Google AI Studio. Powers itinerary generation, destination insights, NLP parsing, and the chat assistant.</p>
+      </div>
+      <div class="about-card">
+        <h3>🌤️ Weather</h3>
+        <p><strong>OpenWeatherMap</strong> — Free tier with 1M calls/month. Real-time current weather and 5-day forecast for any city worldwide.</p>
+      </div>
+      <div class="about-card">
+        <h3>🗺️ Maps & Places</h3>
+        <p><strong>OpenStreetMap + Nominatim + Overpass API</strong> — Completely free, no key required. Geocoding, attractions, hotels, restaurants.</p>
+      </div>
+      <div class="about-card">
+        <h3>📸 Photos</h3>
+        <p><strong>Unsplash + Pixabay + Unsplash Source</strong> — Free high-quality travel photography. No key needed for Unsplash Source fallback.</p>
+      </div>
+      <div class="about-card">
+        <h3>💱 Currency</h3>
+        <p><strong>Frankfurter.app</strong> — Completely free, no API key needed. Live exchange rates for 30+ currencies.</p>
+      </div>
+      <div class="about-card">
+        <h3>🏛️ Attractions</h3>
+        <p><strong>OpenTripMap</strong> — Free tier with 5000 requests/day. Thousands of POIs worldwide with descriptions and photos.</p>
+      </div>
+    </div>
+
+    <div class="tech-stack">
+      <h2>Tech Stack</h2>
+      <div class="tech-list">
+        <span class="tech-badge">Python 3.10+</span>
+        <span class="tech-badge">Flask 3.0</span>
+        <span class="tech-badge">Gemini AI</span>
+        <span class="tech-badge">Leaflet.js</span>
+        <span class="tech-badge">OpenStreetMap</span>
+        <span class="tech-badge">Vanilla JS</span>
+        <span class="tech-badge">CSS Variables</span>
+        <span class="tech-badge">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="setup-guide">
+      <h2>Quick Setup</h2>
+      <pre class="code-block"><code>git clone &lt;repo&gt;
+cd tripplanner
+cp .env.example .env
+# Add your FREE API keys to .env
+pip install -r requirements.txt
+python run.py</code></pre>
+      <p>Get free API keys from:
+        <a href="https://aistudio.google.com/app/apikey" target="_blank">Gemini AI</a> ·
+        <a href="https://openweathermap.org/api" target="_blank">OpenWeatherMap</a> ·
+        <a href="https://unsplash.com/developers" target="_blank">Unsplash</a> ·
+        <a href="https://opentripmap.io/product" target="_blank">OpenTripMap</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

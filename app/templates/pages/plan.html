@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block title %}Plan Your Trip — WanderAI{% endblock %}
+
+{% block content %}
+
+<div class="plan-layout">
+  <!-- LEFT: FORM PANEL -->
+  <div class="plan-panel" id="planPanel">
+    <div class="plan-panel-header">
+      <h2>🧳 Plan Your Trip</h2>
+      <p>Fill in the details and let AI create your perfect itinerary</p>
+    </div>
+
+    <div class="plan-form" id="planForm">
+      <!-- DESTINATION -->
+      <div class="form-group">
+        <label class="form-label">📍 Destination *</label>
+        <div class="autocomplete-wrap">
+          <input type="text" id="planDest" class="form-input" placeholder="e.g. Tokyo, Paris, Bali..."
+                 value="{{ destination }}"
+                 oninput="handleDestInput(this.value)" autocomplete="off">
+          <div class="autocomplete-list" id="destList"></div>
+        </div>
+      </div>
+
+      <!-- DAYS + TRAVELERS -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">📅 Days</label>
+          <input type="number" id="planDays" class="form-input" value="5" min="1" max="30">
+        </div>
+        <div class="form-group">
+          <label class="form-label">👥 Travelers</label>
+          <input type="number" id="planTravelers" class="form-input" value="2" min="1" max="20">
+        </div>
+      </div>
+
+      <!-- BUDGET -->
+      <div class="form-group">
+        <label class="form-label">💰 Budget Level</label>
+        <div class="budget-select">
+          <button class="budget-btn" data-budget="budget" onclick="selectBudget('budget')">
+            <span>🎒</span> Budget
+          </button>
+          <button class="budget-btn active" data-budget="mid-range" onclick="selectBudget('mid-range')">
+            <span>🏨</span> Mid-Range
+          </button>
+          <button class="budget-btn" data-budget="luxury" onclick="selectBudget('luxury')">
+            <span>💎</span> Luxury
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERESTS -->
+      <div class="form-group">
+        <label class="form-label">🎯 Your Interests</label>
+        <div class="interests-grid" id="interestsGrid">
+          <button class="interest-btn" data-interest="culture" onclick="toggleInterest(this)">🏛️ Culture</button>
+          <button class="interest-btn" data-interest="food" onclick="toggleInterest(this)">🍜 Food</button>
+          <button class="interest-btn" data-interest="nature" onclick="toggleInterest(this)">🌿 Nature</button>
+          <button class="interest-btn" data-interest="adventure" onclick="toggleInterest(this)">🧗 Adventure</button>
+          <button class="interest-btn" data-interest="beach" onclick="toggleInterest(this)">🏖️ Beach</button>
+          <button class="interest-btn" data-interest="shopping" onclick="toggleInterest(this)">🛍️ Shopping</button>
+          <button class="interest-btn" data-interest="nightlife" onclick="toggleInterest(this)">🌙 Nightlife</button>
+          <button class="interest-btn" data-interest="history" onclick="toggleInterest(this)">📜 History</button>
+          <button class="interest-btn" data-interest="art" onclick="toggleInterest(this)">🎨 Art</button>
+          <button class="interest-btn" data-interest="photography" onclick="toggleInterest(this)">📷 Photography</button>
+          <button class="interest-btn" data-interest="wellness" onclick="toggleInterest(this)">🧘 Wellness</button>
+          <button class="interest-btn" data-interest="local experience" onclick="toggleInterest(this)">🤝 Local</button>
+        </div>
+      </div>
+
+      <!-- TRAVEL STYLE -->
+      <div class="form-group">
+        <label class="form-label">🧭 Travel Style</label>
+        <select id="travelStyle" class="form-input">
+          <option value="balanced">Balanced — Mix of everything</option>
+          <option value="relaxed">Relaxed — Few activities, more rest</option>
+          <option value="packed">Action-packed — See everything!</option>
+          <option value="family">Family-friendly</option>
+          <option value="romantic">Romantic getaway</option>
+          <option value="solo">Solo adventure</option>
+        </select>
+      </div>
+
+      <!-- GENERATE BTN -->
+      <button class="generate-btn" id="generateBtn" onclick="generateItinerary()">
+        <span id="generateBtnText">
+          <i class="fa fa-wand-magic-sparkles"></i>
+          Generate AI Itinerary
+        </span>
+        <span id="generateBtnLoading" style="display:none">
+          <i class="fa fa-spinner fa-spin"></i> Crafting your trip...
+        </span>
+      </button>
+
+      <!-- NLP ALTERNATIVE -->
+      <div class="nlp-alt">
+        <div class="nlp-divider"><span>or describe it naturally</span></div>
+        <textarea id="nlpTextarea" class="form-input" rows="3"
+                  placeholder='e.g. "I want a relaxing 10-day beach trip in Southeast Asia under $1500, love local food and sunset views"'></textarea>
+        <button class="nlp-parse-btn" onclick="parsePlanNlp()">
+          🧠 Parse with AI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: PREVIEW / MAP -->
+  <div class="plan-preview" id="planPreview">
+    <div class="preview-placeholder" id="previewPlaceholder">
+      <div class="preview-icon">🗺️</div>
+      <h3>Your itinerary will appear here</h3>
+      <p>Fill in your trip details and click "Generate AI Itinerary"</p>
+
+      <!-- Quick Destination Preview -->
+      <div class="dest-preview" id="destPreview" style="display:none">
+        <div class="dest-preview-images" id="destImages"></div>
+        <div class="dest-preview-weather" id="destWeather"></div>
+      </div>
+    </div>
+
+    <!-- Generated Itinerary -->
+    <div id="itineraryResult" style="display:none">
+      <div class="itinerary-header" id="itineraryHeader"></div>
+      <div class="itinerary-tabs">
+        <button class="itab active" onclick="showItineraryTab('days')">📅 Day by Day</button>
+        <button class="itab" onclick="showItineraryTab('map')">🗺️ Map</button>
+        <button class="itab" onclick="showItineraryTab('budget')">💰 Budget</button>
+        <button class="itab" onclick="showItineraryTab('tips')">💡 Tips</button>
+        <button class="itab" onclick="showItineraryTab('bookings')">🎟️ Bookings</button>
+      </div>
+
+      <!-- Days View -->
+      <div id="itab-days" class="itab-content active">
+        <div id="daysContainer"></div>
+      </div>
+
+      <!-- Map View -->
+      <div id="itab-map" class="itab-content">
+        <div id="itineraryMap" style="height: 500px; border-radius: 12px;"></div>
+      </div>
+
+      <!-- Budget View -->
+      <div id="itab-budget" class="itab-content">
+        <div id="budgetContainer"></div>
+      </div>
+
+      <!-- Tips View -->
+      <div id="itab-tips" class="itab-content">
+        <div id="tipsContainer"></div>
+      </div>
+
+      <!-- Bookings & Services View -->
+      <div id="itab-bookings" class="itab-content">
+        <div class="bookings-services-grid">
+          <div class="service-card" onclick="showBookingOptions('flights')">
+            <div class="service-icon">✈️</div>
+            <h3>Flight Booking</h3>
+            <p>Compare and book flights</p>
+          </div>
+          <div class="service-card" onclick="showBookingOptions('trains')">
+            <div class="service-icon">🚂</div>
+            <h3>Train Tickets</h3>
+            <p>Book train journeys</p>
+          </div>
+          <div class="service-card" onclick="showBookingOptions('buses')">
+            <div class="service-icon">🚌</div>
+            <h3>Bus Booking</h3>
+            <p>Long-distance buses</p>
+          </div>
+          <div class="service-card" onclick="showBookingOptions('hotels')">
+            <div class="service-icon">🏨</div>
+            <h3>Hotels & Stays</h3>
+            <p>Book accommodations</p>
+          </div>
+          <div class="service-card" onclick="showBookingOptions('restaurants')">
+            <div class="service-icon">🍽️</div>
+            <h3>Restaurants</h3>
+            <p>Find dining options</p>
+          </div>
+          <div class="service-card" onclick="showBookingOptions('attractions')">
+            <div class="service-icon">🎟️</div>
+            <h3>Tours & Attractions</h3>
+            <p>Book experiences</p>
+          </div>
+          <div class="service-card" onclick="showRestaurantSuggestions()">
+            <div class="service-icon">🍜</div>
+            <h3>Cuisine Guide</h3>
+            <p>Local food suggestions</p>
+          </div>
+          <div class="service-card" onclick="showTravelTips()">
+            <div class="service-icon">✨</div>
+            <h3>Travel Guide</h3>
+            <p>Customs, tips & info</p>
+          </div>
+          <div class="service-card" onclick="showBookingOptions('insurance')">
+            <div class="service-icon">🛡️</div>
+            <h3>Travel Insurance</h3>
+            <p>Protect your trip</p>
+          </div>
+          <div class="service-card" onclick="showBookingOptions('visa')">
+            <div class="service-icon">📄</div>
+            <h3>Visa Info</h3>
+            <p>Visa requirements</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/planner.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}My Itinerary — WanderAI{% endblock %}
+
+{% block content %}
+<div class="itinerary-page" id="itineraryPage">
+  <div class="itinerary-page-inner">
+
+    <!-- Empty state -->
+    <div id="itineraryEmpty" class="itin-empty">
+      <div class="itin-empty-icon">🧳</div>
+      <h2>No itinerary yet</h2>
+      <p>Use the Trip Planner to generate your AI-powered itinerary, then it will appear here.</p>
+      <a href="/plan" class="btn-primary btn-lg">Go to Planner</a>
+    </div>
+
+    <!-- Itinerary content (populated by JS from sessionStorage) -->
+    <div id="itineraryContent" style="display:none">
+      <div class="itin-toolbar">
+        <div class="itin-toolbar-left">
+          <a href="/plan" class="btn-ghost">← Back to Planner</a>
+        </div>
+        <div class="itin-toolbar-right">
+          <button class="btn-ghost" onclick="printItinerary()">🖨️ Print</button>
+          <button class="btn-ghost" onclick="downloadItinerary()">⬇️ Download JSON</button>
+          <button class="btn-primary" onclick="window.location='/plan'">✏️ Edit Trip</button>
+        </div>
+      </div>
+
+      <div class="itin-hero" id="itinHero"></div>
+
+      <div class="itin-tabs">
+        <button class="itab active" onclick="showItineraryTab('days')">📅 Day by Day</button>
+        <button class="itab" onclick="showItineraryTab('map')">🗺️ Map</button>
+        <button class="itab" onclick="showItineraryTab('budget')">💰 Budget</button>
+        <button class="itab" onclick="showItineraryTab('packing')">🎒 Packing</button>
+        <button class="itab" onclick="showItineraryTab('tips')">💡 Tips</button>
+      </div>
+
+      <div id="itab-days" class="itab-content active">
+        <div id="itinDaysContainer"></div>
+      </div>
+      <div id="itab-map" class="itab-content">
+        <div id="itinMapContainer" style="height:500px;border-radius:12px;"></div>
+      </div>
+      <div id="itab-budget" class="itab-content">
+        <div id="itinBudgetContainer"></div>
+      </div>
+      <div id="itab-packing" class="itab-content">
+        <div id="itinPackingContainer"></div>
+      </div>
+      <div id="itab-tips" class="itab-content">
+        <div id="itinTipsContainer"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/planner.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = sessionStorage.getItem('wanderai_itinerary');
+  if (saved) {
+    try {
+      const itinerary = JSON.parse(saved);
+      document.getElementById('itineraryEmpty').style.display = 'none';
+      document.getElementById('itineraryContent').style.display = 'block';
+      renderFullItinerary(itinerary);
+    } catch(e) {
+      console.error(e);
+    }
+  }
+});
+
+function renderFullItinerary(data) {
+  renderItineraryHero(data, 'itinHero');
+  renderDays(data.days || [], 'itinDaysContainer');
+  renderBudget(data.total_budget_estimate, 'itinBudgetContainer');
+  renderPacking(data.packing_list || [], 'itinPackingContainer');
+  renderTips(data, 'itinTipsContainer');
+}
+
+function printItinerary() { window.print(); }
+
+function downloadItinerary() {
+  const saved = sessionStorage.getItem('wanderai_itinerary');
+  if (!saved) return;
+  const blob = new Blob([saved], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wanderai-itinerary.json';
+  a.click();
+}
+</script>
+{% endblock %}

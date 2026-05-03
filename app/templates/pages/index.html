@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}WanderAI — AI-Powered Trip Planner{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ Powered by Gemini AI</div>
+    <h1 class="hero-title">
+      Plan Your Dream Trip<br>
+      <em>in Minutes, Not Hours</em>
+    </h1>
+    <p class="hero-subtitle">
+      AI-generated itineraries · Real-time weather · Live maps · Smart recommendations
+    </p>
+
+    <!-- SEARCH BAR -->
+    <div class="search-box">
+      <div class="search-main">
+        <div class="search-field search-dest">
+          <i class="fa fa-map-marker-alt"></i>
+          <input type="text" id="heroSearch" placeholder="Where do you want to go?" autocomplete="off"
+                 oninput="handleSearchInput(this.value)" onkeypress="handleSearchKey(event)">
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        <div class="search-field search-days">
+          <i class="fa fa-calendar"></i>
+          <input type="number" id="heroDays" value="5" min="1" max="30" placeholder="Days">
+        </div>
+        <div class="search-field search-travelers">
+          <i class="fa fa-users"></i>
+          <select id="heroTravelers">
+            <option value="1">Solo</option>
+            <option value="2" selected>2 People</option>
+            <option value="3">3 People</option>
+            <option value="4">4+ People</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="startPlanning()">
+          <i class="fa fa-wand-magic-sparkles"></i>
+          Plan Trip
+        </button>
+      </div>
+
+      <!-- NLP Input -->
+      <div class="nlp-row">
+        <span class="nlp-label">✨ Or describe your dream trip:</span>
+        <input type="text" id="nlpInput" class="nlp-input"
+               placeholder='e.g. "7 days in Japan for culture and food, budget traveler"'
+               onkeypress="handleNlpKey(event)">
+        <button class="nlp-btn" onclick="parseNlpInput()">Analyze</button>
+      </div>
+    </div>
+
+    <!-- QUICK FILTERS -->
+    <div class="quick-filters">
+      <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">All</button>
+      <button class="filter-chip" data-filter="beach" onclick="setFilter('beach')">🏖️ Beach</button>
+      <button class="filter-chip" data-filter="culture" onclick="setFilter('culture')">🏛️ Culture</button>
+      <button class="filter-chip" data-filter="adventure" onclick="setFilter('adventure')">🧗 Adventure</button>
+      <button class="filter-chip" data-filter="food" onclick="setFilter('food')">🍜 Food</button>
+      <button class="filter-chip" data-filter="luxury" onclick="setFilter('luxury')">💎 Luxury</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="stat-item">
+    <strong>50+</strong>
+    <span>Destinations</span>
+  </div>
+  <div class="stat-item">
+    <strong>AI-Powered</strong>
+    <span>Gemini 1.5 Flash</span>
+  </div>
+  <div class="stat-item">
+    <strong>Real-time</strong>
+    <span>Weather & Maps</span>
+  </div>
+  <div class="stat-item">
+    <strong>100% Free</strong>
+    <span>Open APIs</span>
+  </div>
+</section>
+
+<!-- POPULAR DESTINATIONS -->
+<section class="section destinations-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Popular Destinations</h2>
+      <p>Handpicked destinations loved by travelers worldwide</p>
+    </div>
+    <div class="destinations-grid" id="destinationsGrid">
+      {% for dest in popular_destinations %}
+      <div class="dest-card" data-name="{{ dest.name }}" onclick="goToDestination('{{ dest.name }}')">
+        <div class="dest-card-img" style="background-image: url('https://source.unsplash.com/400x280/?{{ dest.name }},travel&sig={{ loop.index }}')">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-emoji">{{ dest.emoji }}</div>
+          <div class="dest-card-badge">{{ dest.tag }}</div>
+        </div>
+        <div class="dest-card-body">
+          <h3>{{ dest.name }}</h3>
+          <p>{{ dest.country }}</p>
+          <button class="dest-plan-btn">Plan Trip →</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>From idea to complete itinerary in 3 simple steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">🎯</div>
+        <h3>Tell Us Your Dream</h3>
+        <p>Enter your destination, travel dates, interests, and budget. Or just describe it naturally in plain text.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🤖</div>
+        <h3>AI Crafts Your Plan</h3>
+        <p>Gemini AI analyzes thousands of travel resources to create a personalized, day-by-day itinerary.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🗺️</div>
+        <h3>Explore & Adjust</h3>
+        <p>View on interactive maps, check real-time weather, discover restaurants, and customize your trip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Everything You Need</h2>
+      <p>Powerful features powered by free, open APIs</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Itineraries</h3>
+        <p>Gemini AI creates detailed day-by-day plans with morning, afternoon & evening activities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌤️</div>
+        <h3>Live Weather</h3>
+        <p>Real-time weather + 5-day forecast from OpenWeatherMap to plan your outfits and activities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Interactive Maps</h3>
+        <p>OpenStreetMap-powered maps with all attractions, hotels, and restaurants pinned for you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>AI Chat</h3>
+        <p>Ask any travel question — visa requirements, local customs, best food spots, safety tips.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💱</div>
+        <h3>Currency Converter</h3>
+        <p>Real-time exchange rates for 30+ currencies to help manage your travel budget.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📸</div>
+        <h3>Destination Photos</h3>
+        <p>Beautiful, high-quality travel photos from Unsplash and Pixabay for every destination.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

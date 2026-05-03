@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Explore Destinations — WanderAI{% endblock %}
+
+{% block content %}
+<div class="explore-hero">
+  <h1>Explore the World</h1>
+  <p>Discover amazing destinations and get instant AI travel insights</p>
+  <div class="explore-search">
+    <input type="text" id="exploreSearch" placeholder="Search any destination..."
+           oninput="handleExploreSearch(this.value)" autocomplete="off">
+    <div class="autocomplete-list" id="exploreDropdown"></div>
+  </div>
+</div>
+
+<div class="container explore-container">
+  <!-- FILTERS -->
+  <div class="explore-filters">
+    <button class="filter-pill active" onclick="filterExplore('all', this)">🌍 All</button>
+    <button class="filter-pill" onclick="filterExplore('asia', this)">🌏 Asia</button>
+    <button class="filter-pill" onclick="filterExplore('europe', this)">🏰 Europe</button>
+    <button class="filter-pill" onclick="filterExplore('americas', this)">🗽 Americas</button>
+    <button class="filter-pill" onclick="filterExplore('africa', this)">🦁 Africa</button>
+    <button class="filter-pill" onclick="filterExplore('oceania', this)">🦘 Oceania</button>
+  </div>
+
+  <!-- DESTINATIONS GRID -->
+  <div class="explore-grid" id="exploreGrid">
+    {% for dest in popular_destinations %}
+    <div class="explore-card" data-name="{{ dest.name }}" data-country="{{ dest.country }}">
+      <div class="explore-card-img"
+           style="background-image:url('https://source.unsplash.com/500x350/?{{ dest.name }},travel&sig={{ loop.index }}')">
+        <div class="explore-card-overlay"></div>
+        <div class="explore-card-emoji">{{ dest.emoji }}</div>
+      </div>
+      <div class="explore-card-body">
+        <h3>{{ dest.name }}</h3>
+        <p class="explore-card-country">
+          <i class="fa fa-location-dot"></i> {{ dest.country }}
+        </p>
+        <p class="explore-card-tag">{{ dest.tag }}</p>
+        <div class="explore-card-actions">
+          <button class="btn-sm-outline" onclick="quickView('{{ dest.name }}')">Quick View</button>
+          <button class="btn-sm-primary" onclick="planDest('{{ dest.name }}')">Plan Trip</button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal" id="quickViewModal">
+  <div class="modal-overlay" onclick="closeQuickView()"></div>
+  <div class="modal-box modal-xl">
+    <button class="modal-close" onclick="closeQuickView()">✕</button>
+    <div id="quickViewContent">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading destination info...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/explore.js') }}"></script>
+{% endblock %}

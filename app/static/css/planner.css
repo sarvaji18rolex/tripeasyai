@@ -1,0 +1,280 @@
+/* =====================================================
+   planner.css — Extra styles for planner & sub-pages
+   Loaded on top of main.css
+   ===================================================== */
+
+/* ── Planner loading overlay ─────────────────────────── */
+.planner-loading {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 80px 40px;
+  text-align: center;
+  min-height: 400px;
+}
+.planner-loading h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.pl-spinner {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 5px solid var(--sand-dark);
+  border-top-color: var(--ocean);
+  animation: spin .8s linear infinite;
+}
+.pl-sub { color: var(--text-muted); font-size: 15px; transition: .3s; }
+
+/* ── Clickable place links ───────────────────────────── */
+.place-link {
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin: 2px 0;
+}
+.place-link:hover {
+  background-color: rgba(52, 152, 219, 0.1);
+  transform: translateX(2px);
+}
+.place-link:active {
+  transform: translateX(1px);
+}
+
+/* ── Itinerary hero banner ────────────────────────────── */
+.itin-hero,
+.itinerary-header {
+  background: linear-gradient(135deg, var(--ocean), var(--forest));
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  color: white;
+}
+.itin-hero-inner { display: flex; flex-direction: column; gap: 18px; }
+.itin-hero-left  { display: flex; align-items: flex-start; gap: 18px; }
+.itin-hero-emoji { font-size: 48px; flex-shrink: 0; }
+.itin-hero-left h2 { font-size: 2rem; color: white; margin-bottom: 6px; }
+.itin-hero-left p  { font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.6; }
+.itin-hero-stats {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.2);
+}
+.itin-stat { text-align: center; }
+.itin-stat strong { display: block; font-size: 1.3rem; color: white; margin-bottom: 2px; }
+.itin-stat span   { font-size: 12px; color: rgba(255,255,255,.65); }
+.itin-emergency {
+  font-size: 13px; color: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.1);
+  padding: 8px 14px; border-radius: 8px;
+  border-left: 3px solid rgba(255,255,255,.4);
+}
+
+/* ── Destination page – overview sections ─────────────── */
+.overview-summary {
+  background: var(--sand);
+  border-radius: 14px; padding: 22px 26px;
+  font-size: 15px; line-height: 1.8;
+  margin-bottom: 28px;
+}
+.overview-section { margin-bottom: 30px; }
+.overview-section h3 {
+  font-size: 1.2rem; margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--sand-dark);
+}
+.overview-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px; margin-bottom: 30px;
+}
+.overview-meta-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px;
+  transition: var(--transition);
+}
+.overview-meta-card:hover { border-color: var(--ocean); box-shadow: var(--shadow); }
+.overview-meta-card h4 {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .6px; color: var(--text-muted); margin-bottom: 8px;
+}
+.overview-meta-card p { font-size: 14px; line-height: 1.5; }
+
+/* Highlight pills */
+.highlight-grid  { display: flex; flex-wrap: wrap; gap: 10px; }
+.highlight-pill  {
+  background: var(--ocean-light); color: var(--ocean);
+  padding: 7px 16px; border-radius: 50px; font-size: 13px; font-weight: 600;
+  border: 1px solid rgba(26,107,138,.2);
+  transition: var(--transition); cursor: default;
+}
+.highlight-pill:hover { background: var(--ocean); color: white; }
+
+/* Neighborhood cards */
+.neighborhood-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;
+}
+.neighborhood-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px;
+  transition: var(--transition);
+}
+.neighborhood-card:hover { border-color: var(--ocean); transform: translateY(-2px); box-shadow: var(--shadow); }
+.neighborhood-card strong { font-size: 15px; display: block; margin-bottom: 6px; }
+.neighborhood-card p    { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+.nbh-tag {
+  font-size: 11px; background: var(--gold-light); color: var(--gold);
+  padding: 3px 10px; border-radius: 50px; font-weight: 600;
+  border: 1px solid rgba(201,148,58,.2);
+}
+
+/* ── Quick-view modal (explore page) ─────────────────── */
+.qv-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 200px 200px;
+  gap: 4px; border-radius: 16px 16px 0 0; overflow: hidden;
+}
+.qv-gallery img { width: 100%; height: 100%; object-fit: cover; }
+.qv-main { grid-row: 1 / 3; }
+.qv-body { padding: 28px; }
+.qv-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px;
+  margin-bottom: 18px;
+}
+.qv-weather {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--ocean-light); border-radius: 12px;
+  padding: 12px 16px; margin-bottom: 18px; font-size: 14px;
+}
+.qv-temp { font-size: 1.5rem; font-weight: 700; color: var(--ocean); }
+.qv-section { margin-top: 18px; }
+.qv-section h4 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; }
+.qv-actions {
+  display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap;
+  padding-top: 20px; border-top: 1px solid var(--sand-dark);
+}
+.qv-actions .btn-primary,
+.qv-actions .btn-ghost { flex: 1; text-align: center; justify-content: center; }
+
+/* ── Destination page gallery ─────────────────────────── */
+.dest-hero-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 200px);
+  gap: 4px; overflow: hidden;
+}
+.dest-hero-gallery > div:first-child {
+  grid-column: 1 / 3; grid-row: 1 / 3;
+}
+
+/* ── Planner preview weather widget ──────────────────── */
+.preview-weather {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--ocean-light); border-radius: 14px;
+  padding: 14px 18px; margin-top: 16px;
+}
+.preview-weather strong { font-size: 1.5rem; color: var(--ocean); font-weight: 700; }
+.preview-weather > div  { display: flex; flex-direction: column; gap: 2px; }
+.preview-weather span   { font-size: 14px; color: var(--text-muted); }
+.preview-weather small  { font-size: 12px; color: var(--text-light); }
+.weather-extra { display: flex; gap: 12px; margin-left: auto; flex-shrink: 0; }
+.weather-extra span { font-size: 13px; color: var(--text-muted); }
+
+/* Destination preview images strip */
+.dest-preview-images {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 6px; margin-top: 14px; border-radius: 12px; overflow: hidden;
+}
+.dest-preview-images img {
+  width: 100%; height: 80px; object-fit: cover; transition: .3s;
+}
+.dest-preview-images img:hover { transform: scale(1.04); }
+
+/* ── Packing list ─────────────────────────────────────── */
+.packing-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;
+}
+.packing-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid var(--border); background: white;
+  transition: var(--transition); font-size: 14px; user-select: none;
+}
+.packing-item:hover  { border-color: var(--ocean); background: var(--ocean-light); }
+.packing-item.checked { opacity: .45; text-decoration: line-through; }
+.packing-item input  { accent-color: var(--ocean); width: 16px; height: 16px; cursor: pointer; }
+
+/* ── Itinerary standalone page ───────────────────────── */
+.itinerary-page { margin-top: 68px; min-height: calc(100vh - 68px); }
+.itinerary-page-inner { max-width: 980px; margin: 0 auto; padding: 36px 24px; }
+
+.itin-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 60vh;
+  gap: 16px; text-align: center; padding: 40px;
+}
+.itin-empty-icon { font-size: 72px; }
+.itin-empty h2   { font-size: 1.9rem; }
+.itin-empty p    { color: var(--text-muted); max-width: 400px; }
+
+.itin-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0; margin-bottom: 12px; flex-wrap: wrap; gap: 12px;
+}
+.itin-toolbar-right { display: flex; gap: 10px; flex-wrap: wrap; }
+.itin-tabs { display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+
+/* ── Budget card extras ───────────────────────────────── */
+.budget-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 26px;
+  margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.budget-card h3  { font-size: 1.15rem; margin-bottom: 18px; }
+.budget-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--sand-dark); font-size: 15px;
+}
+.budget-row:last-child { border-bottom: none; }
+.budget-total {
+  background: var(--ocean-light); border-radius: 10px;
+  padding: 14px 16px; margin-top: 10px;
+  border: 1.5px solid rgba(26,107,138,.2);
+}
+
+/* ── Tip items ────────────────────────────────────────── */
+.tips-grid { display: flex; flex-direction: column; gap: 10px; }
+.tip-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--sand); border-radius: 10px;
+  padding: 12px 14px; transition: var(--transition);
+}
+.tip-item:hover { background: var(--ocean-light); }
+.tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.tip-item p { font-size: 14px; line-height: 1.6; }
+
+/* ── Responsive tweaks ────────────────────────────────── */
+@media (max-width: 768px) {
+  .qv-gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px;
+    border-radius: 12px 12px 0 0;
+  }
+  .qv-gallery > *:not(.qv-main) { display: none; }
+  .qv-main { grid-row: 1; }
+  .qv-actions { flex-direction: column; }
+  .itin-hero-left  { flex-direction: column; }
+  .itin-hero-stats { gap: 16px; }
+  .overview-meta-grid { grid-template-columns: 1fr; }
+  .neighborhood-grid  { grid-template-columns: 1fr; }
+  .packing-grid       { grid-template-columns: 1fr; }
+  .itin-toolbar       { flex-direction: column; align-items: flex-start; }
+  .dest-hero-gallery  { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3,140px); }
+  .dest-hero-gallery > div:first-child { grid-column: 1/3; }
+}
+
+@media print {
+  .nav, .footer, .chat-widget, .toast-container,
+  .itin-toolbar, .itin-tabs, .day-toggle, .generate-btn { display: none !important; }
+  .day-card-body  { display: block !important; }
+  .itinerary-page { margin-top: 0; }
+  .budget-card, .day-card { box-shadow: none; border: 1px solid #ddd; }
+}
